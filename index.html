@@ -569,6 +569,8 @@ const ADS = { client: '', slots: { adBottom: '' } };
       try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) { box.hidden = true; }
     });
     s.onerror = () => { tried = false; s.remove(); };   // blocked or offline: keep the space hidden, try again when back online
+    // non-personalized ads only, for every visitor (students of all ages use the app; see privacy.html)
+    (window.adsbygoogle = window.adsbygoogle || []).requestNonPersonalizedAds = 1;
     document.head.appendChild(s);
   };
   load();
